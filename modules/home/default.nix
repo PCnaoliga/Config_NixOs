@@ -81,7 +81,8 @@
         "Mod+E" = "spawn nautilus";
         "Mod+B" = "spawn google-chrome-stable";
         "Mod+Q" = "window-close";
-        "Mod+M" = "window-toggle-fullscreen";
+        "Mod+M" = "window-toggle-maximize-to-edges";
+        "Mod+Shift+M" = "window-toggle-fullscreen";
         "Mod+Ctrl+Return" = "spawn noctalia msg panel-toggle launcher";
         "Ctrl+P" = {
           action = "spawn noctalia msg screenshot-region";

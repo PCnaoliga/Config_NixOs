@@ -3,6 +3,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./acer.nix
     # ./hardware-tweaks.nix
   ];
 

@@ -4,6 +4,19 @@
   imports = [
     inputs.umbriel.homeModules.default
     inputs.noctalia.homeModules.default
+    ./apps.nix
+    ./hdmi-resume.nix
+    ./terminal.nix
+    ./theme/window-borders.nix
+    ./theme/obsidian-palette.nix
+    ./theme/firefox-palette.nix
+    ./theme/nord.nix
+    ./theme/dark-crimson.nix
+    ./theme/floresta.nix
+    ./theme/lilas.nix
+    ./theme/oceano.nix
+    ./theme/por-do-sol.nix
+    ./theme/outros.nix
   ];
 
   home.username = username;
@@ -78,12 +91,21 @@
 
       keybinds = {
         "Mod+Return" = "spawn kitty";
-        "Mod+E" = "spawn nautilus";
-        "Mod+B" = "spawn google-chrome-stable";
+        "Mod+E" = "spawn kitty -e yazi";
+        "Mod+B" = "spawn firefox";
+        "Mod+O" = "spawn obsidian";
         "Mod+Q" = "window-close";
+        "Mod+Shift+Q" = {
+          action = "spawn noctalia msg panel-open session";
+          repeat = false;
+        };
         "Mod+M" = "window-toggle-maximize-to-edges";
         "Mod+Shift+M" = "window-toggle-fullscreen";
         "Mod+Ctrl+Return" = "spawn noctalia msg panel-toggle launcher";
+        "Mod+P" = {
+          action = "spawn noctalia msg panel-toggle wallpaper";
+          repeat = false;
+        };
         "Ctrl+P" = {
           action = "spawn noctalia msg screenshot-region";
           repeat = false;
@@ -94,6 +116,12 @@
         "Mod+Right" = "window-focus-right";
         "Mod+Up" = "window-focus-up";
         "Mod+Down" = "window-focus-down";
+
+        # Focar o monitor vizinho sem transferir ou reposicionar janelas.
+        "Mod+Shift+Left" = "output-focus-left";
+        "Mod+Shift+Right" = "output-focus-right";
+        "Mod+Shift+Up" = "output-focus-up";
+        "Mod+Shift+Down" = "output-focus-down";
 
         # Reposicionar a janela dentro do layout da area atual.
         "Mod+Ctrl+Left" = "window-move-left";

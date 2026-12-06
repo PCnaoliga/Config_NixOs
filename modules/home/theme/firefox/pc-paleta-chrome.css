@@ -1,0 +1,79 @@
+/* PC Firefox Paletas - estilos proprios; cores ao vivo pelo Pywalfox. */
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  :root {
+    --pc-bg: color-mix(in srgb, var(--lwt-accent-color, #3b4252) 85%, black);
+    --pc-text: var(--toolbar-text-color, #eceff4);
+    --pc-primary: var(--toolbarbutton-icon-fill, #88c0d0);
+    /* Clarear o detalhe, nao o fundo: inclui o bordo escuro do Dark Minimal. */
+    --pc-accent: color-mix(in srgb, var(--pc-primary) 65%, var(--pc-text));
+    /* Nao usar o painel derivado pelo Pywalfox: ele clareia demais alguns perfis. */
+    --pc-panel: color-mix(in srgb, var(--pc-primary) 8%, var(--pc-bg));
+    --pc-active: color-mix(in srgb, var(--pc-accent) 22%, var(--pc-panel));
+    --pc-border: color-mix(in srgb, var(--pc-accent) 60%, var(--pc-bg));
+    --toolbar-field-background-color: var(--pc-bg) !important;
+    --toolbar-field-background-color-focus: var(--pc-bg) !important;
+    --toolbar-field-text-color: var(--pc-text) !important;
+    --toolbar-field-text-color-focus: var(--pc-text) !important;
+    --panel-background-color: var(--pc-panel) !important;
+    --panel-text-color: var(--pc-text) !important;
+  }
+
+  #TabsToolbar {
+    background: linear-gradient(110deg,
+      color-mix(in srgb, var(--pc-primary) 23%, var(--pc-bg)),
+      var(--pc-bg) 75%) !important;
+    color: var(--pc-text) !important;
+  }
+
+  .tabbrowser-tab:is([selected], [visuallyselected]) .tab-background {
+    background: var(--pc-active) !important;
+    box-shadow: inset 0 3px var(--pc-accent) !important;
+    outline: 1px solid var(--pc-border) !important;
+  }
+
+  .tabbrowser-tab:is([selected], [visuallyselected]) .tab-content {
+    color: var(--pc-text) !important;
+  }
+
+  .tabbrowser-tab:not([selected], [visuallyselected]):hover .tab-background {
+    background: color-mix(in srgb, var(--pc-accent) 16%, var(--pc-bg)) !important;
+  }
+
+  #nav-bar {
+    background: color-mix(in srgb, var(--pc-primary) 12%, var(--pc-panel)) !important;
+    box-shadow: inset 0 -2px var(--pc-border) !important;
+    color: var(--pc-text) !important;
+  }
+
+  #nav-bar .toolbarbutton-1 {
+    fill: var(--pc-accent) !important;
+  }
+
+  #urlbar-background, #searchbar {
+    background: var(--pc-bg) !important;
+    border-color: var(--pc-border) !important;
+  }
+
+  #urlbar[focused] > #urlbar-background {
+    border-color: var(--pc-accent) !important;
+    box-shadow: 0 0 0 1px var(--pc-accent) !important;
+  }
+
+  #urlbar-input {
+    color: var(--pc-text) !important;
+  }
+
+  #sidebar-main, #sidebar-box, #sidebar-header {
+    background-color: var(--pc-bg) !important;
+    color: var(--pc-text) !important;
+    border-color: var(--pc-border) !important;
+  }
+
+  panel, menupopup {
+    --panel-background: var(--pc-panel) !important;
+    --panel-background-color: var(--pc-panel) !important;
+    --panel-color: var(--pc-text) !important;
+    --panel-text-color: var(--pc-text) !important;
+    --panel-border-color: var(--pc-border) !important;
+  }
+}

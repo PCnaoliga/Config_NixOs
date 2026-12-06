@@ -1,0 +1,75 @@
+/* PC Firefox Paletas - estilos proprios; cores ao vivo pelo Pywalfox. */
+/* Somente inicio/nova aba. Nenhuma regra e aplicada a sites ou paginas de login. */
+@-moz-document url("about:home"), url("about:newtab") {
+  :root {
+    --pc-bg: color-mix(in srgb, var(--newtab-background-color, #3b4252) 85%, black);
+    --pc-text: var(--newtab-text-primary-color, #eceff4);
+    /* contentTheme.js expoe tambem as cores de sidebar da WebExtension. */
+    --pc-primary: var(--lwt-sidebar-highlight-background-color, #88c0d0);
+    --pc-accent: color-mix(in srgb, var(--pc-primary) 65%, var(--pc-text));
+    --pc-card: color-mix(in srgb, var(--pc-primary) 12%, var(--pc-bg));
+    --pc-border: color-mix(in srgb, var(--pc-accent) 55%, var(--pc-bg));
+    --newtab-primary-action-background: var(--pc-accent) !important;
+    --newtab-text-secondary-color: color-mix(in srgb, var(--pc-text) 80%, var(--pc-bg)) !important;
+    --newtab-element-hover-color: color-mix(in srgb, var(--pc-accent) 18%, var(--pc-bg)) !important;
+    --newtab-element-active-color: color-mix(in srgb, var(--pc-accent) 25%, var(--pc-bg)) !important;
+  }
+
+  html, body {
+    background-color: var(--pc-bg) !important;
+    color: var(--pc-text) !important;
+  }
+
+  body {
+    background-image:
+      linear-gradient(var(--pc-photo-shade, transparent), var(--pc-photo-shade, transparent)),
+      radial-gradient(ellipse at 12% 5%,
+        color-mix(in srgb, var(--pc-primary) 30%, transparent), transparent 65%),
+      radial-gradient(ellipse at 95% 85%,
+        color-mix(in srgb, var(--pc-accent) 20%, transparent), transparent 60%),
+      var(--pc-photo, none) !important;
+    background-attachment: fixed !important;
+    background-size: cover !important;
+    background-position: center, center, center, var(--pc-photo-position, center) !important;
+    background-repeat: no-repeat !important;
+  }
+
+  .outer-wrapper, .ds-outer-wrapper, .search-wrapper {
+    background: transparent !important;
+    color: var(--pc-text) !important;
+  }
+
+  .search-wrapper .search-handoff-button, .search-wrapper input {
+    background-color: var(--pc-card) !important;
+    color: var(--pc-text) !important;
+    border: 2px solid var(--pc-border) !important;
+    box-shadow: 0 8px 28px color-mix(in srgb, var(--pc-primary) 18%, transparent) !important;
+  }
+
+  .search-wrapper .search-handoff-button:is(:hover, :focus-within),
+  .search-wrapper input:focus {
+    border-color: var(--pc-accent) !important;
+  }
+
+  .search-wrapper .fake-textbox, .top-site-outer .title,
+  .section-title, .personalize-button {
+    color: var(--pc-text) !important;
+    text-shadow: 0 1px 4px rgb(0 0 0 / 85%) !important;
+  }
+
+  .top-site-outer .tile, .card-outer, .ds-card {
+    background-color: var(--pc-card) !important;
+    color: var(--pc-text) !important;
+    border: 1px solid var(--pc-border) !important;
+  }
+
+  .top-site-outer:hover .tile, .card-outer:hover, .ds-card:hover {
+    border-color: var(--pc-accent) !important;
+    box-shadow: 0 0 0 1px var(--pc-accent) !important;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--pc-accent) 35%, var(--pc-bg)) !important;
+    color: var(--pc-text) !important;
+  }
+}

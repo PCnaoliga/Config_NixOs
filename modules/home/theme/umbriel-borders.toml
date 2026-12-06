@@ -1,0 +1,3 @@
+# Gerado pelo Noctalia. Somente a borda da janela em foco acompanha a paleta.
+[colors.border]
+focused = "#{{colors.primary.default.hex_stripped}}FF"

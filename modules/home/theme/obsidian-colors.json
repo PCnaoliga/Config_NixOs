@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "surface": "{{colors.surface.default.hex}}",
+  "surface_container": "{{colors.surface_container.default.hex}}",
+  "on_surface": "{{colors.on_surface.default.hex}}",
+  "primary": "{{colors.primary.default.hex}}",
+  "secondary": "{{colors.secondary.default.hex}}",
+  "error": "{{colors.error.default.hex}}",
+  "red": "{{colors.terminal_normal_red.default.hex}}",
+  "green": "{{colors.terminal_normal_green.default.hex}}",
+  "yellow": "{{colors.terminal_normal_yellow.default.hex}}",
+  "blue": "{{colors.terminal_normal_blue.default.hex}}",
+  "purple": "{{colors.terminal_normal_magenta.default.hex}}",
+  "cyan": "{{colors.terminal_normal_cyan.default.hex}}"
+}

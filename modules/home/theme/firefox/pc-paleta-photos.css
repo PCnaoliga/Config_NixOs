@@ -1,0 +1,46 @@
+/* PC Firefox Paletas - estilos proprios; fotos pessoais fora do Nix Store. */
+/* contentTheme.js escreve ntp_background como rgb(r, g, b) no style da raiz.
+ * O Pywalfox recebe surface_container no color0 do nosso template.
+ * Seletores reagem ao tema ao vivo: nenhuma imagem e substituida no cache.
+ */
+@-moz-document url("about:home"), url("about:newtab") {
+  :root {
+    --pc-photo-shade: rgb(0 0 0 / 40%);
+    --pc-photo-position: center 40%;
+  }
+
+  /* Nord-PC */
+  :root[style*="--newtab-background-color: rgb(59, 66, 82)"] {
+    --pc-photo: url("pc-fotos/Nordjpg");
+  }
+
+  /* DarkCrimson / Dark Minimal */
+  :root[style*="--newtab-background-color: rgb(20, 20, 20)"] {
+    --pc-photo: url("pc-fotos/Dark.jpeg");
+  }
+
+  /* ForestHarmony */
+  :root[style*="--newtab-background-color: rgb(37, 63, 40)"] {
+    --pc-photo: url("pc-fotos/Florestjpg");
+  }
+
+  /* MagicalNightSky */
+  :root[style*="--newtab-background-color: rgb(50, 21, 70)"] {
+    --pc-photo: url("pc-fotos/lilasjpg");
+  }
+
+  /* BlueLagoon */
+  :root[style*="--newtab-background-color: rgb(3, 53, 78)"] {
+    --pc-photo: url("pc-fotos/Oceam.jpg");
+  }
+
+  /* SunnyBeachDay */
+  :root[style*="--newtab-background-color: rgb(38, 70, 83)"] {
+    --pc-photo: url("pc-fotos/PorDoSol.jpg");
+  }
+
+  /* MonochromeChic */
+  :root[style*="--newtab-background-color: rgb(72, 69, 72)"] {
+    --pc-photo: url("pc-fotos/outrosjpg");
+  }
+}

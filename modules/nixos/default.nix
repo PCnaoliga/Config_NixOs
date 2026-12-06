@@ -3,6 +3,7 @@
 {
   imports = [
     inputs.umbriel.nixosModules.default
+    ./gaming.nix
   ];
 
   # Flakes, permissoes e Cachix do Noctalia/Umbriel
@@ -40,6 +41,24 @@
   services.switcherooControl.enable = true;
   services.udisks2.enable = true;
 
+  # Impressao local: Epson L3150 conectada por USB, sem compartilhar na rede.
+  services.printing = {
+    enable = true;
+    drivers = [ pkgs.epson-escpr ];
+  };
+  hardware.printers = {
+    ensurePrinters = [
+      {
+        name = "EPSON_L3150";
+        description = "Epson L3150 (USB)";
+        deviceUri = "usb://EPSON/L3150%20Series?serial=583545564235303614&interface=1";
+        model = "epson-inkjet-printer-escpr/Epson-L3150_Series-epson-escpr-en.ppd";
+        ppdOptions.PageSize = "A4";
+      }
+    ];
+    ensureDefaultPrinter = "EPSON_L3150";
+  };
+
   # Compatibilidade e Servicos Base
   programs.nix-ld.enable = true;
   programs.appimage = {
@@ -59,6 +78,7 @@
     nh
     nix-output-monitor
     nvd
+    spotify
   ];
 
   fonts.packages = with pkgs; [

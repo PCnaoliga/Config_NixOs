@@ -14,6 +14,6 @@ in
     path = "${directory}/${name}";
     theme_mode = "dark";
     palette_source = "custom";
-    custom_palette = "MonochromeChic";
+    custom_palette = "MonochromeChic-Alt";
   }) wallpapers;
 }

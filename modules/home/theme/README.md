@@ -1,5 +1,10 @@
 # Paletas e wallpapers
 
+**Associacao atual dos favoritos:** os 280 wallpapers do Super+P usam as
+paletas com sufixo `-Alt`. As sete originais continuam instaladas para
+comparacao manual. As secoes de cores abaixo documentam tambem essas bases
+originais; seus comandos manuais nao alteram a associacao salva nos favoritos.
+
 ## Nord-PC - Nord Polar Night
 
 `Nord-PC.json` define o Nord fixo. Os fundos e superficies usam os quatro
@@ -250,17 +255,73 @@ noctalia msg config-set theme.pure_black_dark false
 noctalia msg color-scheme-set custom MonochromeChic
 ```
 
+## Alternativas inspiradas em temas de editor
+
+`alternatives.nix` registra sete paletas adicionais com sufixo `-Alt`.
+Os JSONs originais sao preservados. Por solicitacao do usuario, os sete
+modulos de wallpapers associam agora os mesmos 280 favoritos as alternativas,
+sem duplicar ou trocar os caminhos das imagens. `alternatives.nix` apenas
+registra as paletas; nao seleciona uma paleta ativa durante o rebuild.
+
+| Alternativa | Referencia e identidade preservada | Fundo | Destaque |
+|---|---|---|---|
+| `Nord-PC-Alt` | Nord suave, cinza-azulado e gelo | `#29313D` | `#8FBFCB` |
+| `DarkCrimson-Alt` | Noirbuddy, neutros e bordo mais visivel | `#101012` | `#A34862` |
+| `ForestHarmony-Alt` | Everforest, verde musgo com areia | `#1C2B27` | `#B7A16C` |
+| `MagicalNightSky-Alt` | Mocha/lavanda, preservando fundo ameixa | `#241B35` | `#C7A6E8` |
+| `BlueLagoon-Alt` | Nightfox, azul petroleo e ciano suave | `#102635` | `#65B7DE` |
+| `SunnyBeachDay-Alt` | Gruvbox Material, laranja/areia sobre petroleo | `#1C3032` | `#DFA16A` |
+| `MonochromeChic-Alt` | Zenwritten, carvao e creme quase neutros | `#29272D` | `#D5D0BB` |
+
+Sao adaptacoes locais, nao copias exatas dos temas. As alternativas mantem
+as familias cromaticas anteriores, reduzem saturacao de alguns destaques
+e suavizam textos. Cor de erro, verde de adicoes e amarelo de avisos continuam
+distinguiveis. Texto principal tem contraste de pelo menos 7:1 no fundo;
+pares texto/fundo declarados e cores ANSI de texto, pelo menos 4.5:1.
+O destaque bordo tem pelo menos 3:1 no fundo para controles/icones; para
+texto pequeno, os renderers do Obsidian/Neovim ajustam o contraste.
+
+Depois de ativar a geracao atual, escolher uma alternativa nas paletas
+personalizadas do Noctalia, ou testar so as cores sem trocar o wallpaper:
+
+```bash
+noctalia msg color-scheme-set custom ForestHarmony-Alt
+```
+
+Para comparar com a versao original:
+
+```bash
+noctalia msg color-scheme-set custom ForestHarmony
+```
+
+Escolher novamente um wallpaper favorito no Super+P aplica a alternativa
+da sua familia. As preferencias locais foram conciliadas com a configuracao
+declarativa, preservando todos os caminhos e demais atributos dos favoritos.
+As originais continuam selecionaveis manualmente para comparar; escolher
+outro favorito volta a aplicar a alternativa salva nele.
+
+Kitty e bordas consomem os tokens normalmente. O Obsidian recebe os tokens
+alternativos no renderer existente. Firefox e Fastfetch usam as mesmas fotos
+da familia original; os mapeamentos foram estendidos aos novos identificadores.
+O acabamento do Neovim tambem reconhece os sete fundos alternativos.
+Reabrir Firefox e Neovim uma vez depois de ativar esta versao para carregar
+os novos seletores e mapeamentos; trocas posteriores continuam ao vivo.
+
 ## Borda da janela em foco
 
 `window-borders.nix` integra o Umbriel por um modelo proprio chamado
 `umbriel-borders-home-manager`. O arquivo `umbriel-borders.toml` gera somente
 `colors.border.focused`, usando a cor `primary` da paleta ativa com opacidade
-total (`#RRGGBBAA`).
+total (`#RRGGBBAA`), com uma excecao: no `DarkCrimson-Alt`, a borda usa
+o bordo original `#720926FF` em vez do destaque suavizado `#A34862`.
+O filtro do template reconhece esse destaque, sem alterar o JSON da paleta,
+as bordas inativas, a espessura ou as outras treze paletas.
 
 | Perfil | Borda em foco |
 |---|---|
 | Nord-PC | `#88C0D0` |
 | Dark Minimal / DarkCrimson | `#720926` |
+| Dark Minimal alternativo / DarkCrimson-Alt | `#720926` (excecao) |
 | Floresta / ForestHarmony | `#B58B59` |
 | Lilas / MagicalNightSky | `#CBA6F5` |
 | Oceano / BlueLagoon | `#00A6F5` |
@@ -388,7 +449,7 @@ links/pastas pessoais que ja ocupem esse nome.
 
 O `contentTheme.js` do Firefox escreve `--newtab-background-color` no
 atributo `style` da raiz como `rgb(r, g, b)`. O CSS identifica os sete
-valores de `surface_container` recebidos pelo Pywalfox e seleciona uma URL
+valores originais e suas alternativas de `surface_container` recebidos pelo Pywalfox e seleciona uma URL
 distinta para cada foto. Isso troca a imagem junto com o tema, inclusive
 em uma nova aba ja aberta, sem reescrever CSS ou substituir o mesmo
 arquivo de imagem em cache. Se um `surface_container` mudar nas paletas,

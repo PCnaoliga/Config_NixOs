@@ -23,6 +23,13 @@ NAMES = {
     "#00A6F5": "Blue Lagoon",
     "#F4A261": "Sunny Beach Day",
     "#E1DFD0": "Monochrome Chic",
+    "#8FBFCB": "Nord Soft - alternativa",
+    "#A34862": "Dark Minimal Noir - alternativa",
+    "#B7A16C": "Forest Everforest - alternativa",
+    "#C7A6E8": "Lilas Mocha - alternativa",
+    "#65B7DE": "Oceano Nightfox - alternativa",
+    "#DFA16A": "Por do sol Material - alternativa",
+    "#D5D0BB": "Monochrome Zen - alternativa",
 }
 
 

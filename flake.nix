@@ -2,19 +2,21 @@
   description = "Configuracao NixOS do PcDoPC (Acer Nitro V 15) com Umbriel e Noctalia";
 
   inputs = {
-    nixpkgs.url = "https://github.com/NixOS/nixpkgs/archive/nixos-unstable.tar.gz";
+    # URLs imutaveis; mesmos conteudos e narHashes do lock anterior.
+    nixpkgs.url = "https://github.com/NixOS/nixpkgs/archive/c555305170f8bdcc9d420912c04cdf3d6d61d08c.tar.gz";
 
     home-manager = {
-      url = "https://github.com/nix-community/home-manager/archive/master.tar.gz";
+      url = "https://github.com/nix-community/home-manager/archive/b477e688fdb29844e805cc87dd2417875fbdb853.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     umbriel = {
-      url = "https://github.com/noctalia-dev/umbriel/archive/cachix.tar.gz";
+      # Mesmo conteudo do lock anterior; a URL da branch muda e quebra o narHash.
+      url = "https://github.com/noctalia-dev/umbriel/archive/d8be2f4bf738a76b106488661d51af7b0291bde3.tar.gz";
     };
 
     noctalia = {
-      url = "https://github.com/noctalia-dev/noctalia-shell/archive/main.tar.gz";
+      url = "https://github.com/noctalia-dev/noctalia-shell/archive/6025fe656ae5252df03e668aa072f4f1b9a13b5c.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

@@ -23,19 +23,19 @@ end
 
 set -l image
 switch "$scheme"
-    case 'custom MonochromeChic'
+    case 'custom MonochromeChic' 'custom MonochromeChic-Alt'
         set image Finn_outros.jpeg
-    case 'custom BlueLagoon'
+    case 'custom BlueLagoon' 'custom BlueLagoon-Alt'
         set image Linux_oceam
-    case 'custom SunnyBeachDay'
+    case 'custom SunnyBeachDay' 'custom SunnyBeachDay-Alt'
         set image Okarum_sol
-    case 'custom ForestHarmony'
+    case 'custom ForestHarmony' 'custom ForestHarmony-Alt'
         set image OTGW_florest
-    case 'custom Nord-PC' 'builtin Nord'
+    case 'custom Nord-PC' 'custom Nord-PC-Alt' 'builtin Nord'
         set image Pinguin_nord.jpeg
-    case 'custom MagicalNightSky'
+    case 'custom MagicalNightSky' 'custom MagicalNightSky-Alt'
         set image 'Punpun Onodera_lilas.jpeg'
-    case 'custom DarkCrimson'
+    case 'custom DarkCrimson' 'custom DarkCrimson-Alt'
         set image Snoopy_dark.jpeg
     case '*'
         command fastfetch $argv

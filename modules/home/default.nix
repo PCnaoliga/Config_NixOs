@@ -10,6 +10,7 @@
     ./theme/window-borders.nix
     ./theme/obsidian-palette.nix
     ./theme/firefox-palette.nix
+    ./theme/alternatives.nix
     ./theme/nord.nix
     ./theme/dark-crimson.nix
     ./theme/floresta.nix

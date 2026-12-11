@@ -1,3 +1,4 @@
-# Gerado pelo Noctalia. Somente a borda da janela em foco acompanha a paleta.
+# Gerado pelo Noctalia. Somente a borda em foco acompanha a paleta.
+# Dark Minimal alternativo: bordo original na borda, sem mudar seu primary.
 [colors.border]
-focused = "#{{colors.primary.default.hex_stripped}}FF"
+focused = "#{{colors.primary.default.hex_stripped | replace: "a34862", "720926"}}FF"

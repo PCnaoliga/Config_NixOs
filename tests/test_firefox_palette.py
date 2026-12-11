@@ -22,6 +22,8 @@ PALETTES = (
     "Nord-PC", "DarkCrimson", "ForestHarmony", "MagicalNightSky",
     "BlueLagoon", "SunnyBeachDay", "MonochromeChic",
 )
+ORIGINAL_PALETTES = PALETTES
+PALETTES += tuple(name + "-Alt" for name in ORIGINAL_PALETTES)
 
 
 def rgb(value):
@@ -132,7 +134,8 @@ class FirefoxPaletteTests(unittest.TestCase):
 
     def test_each_photo_matches_the_native_newtab_background(self):
         css = (STYLES / "pc-paleta-photos.css").read_text()
-        mapping = dict(zip(PALETTES, INSTALLER.PHOTO_FILES))
+        mapping = dict(zip(ORIGINAL_PALETTES, INSTALLER.PHOTO_FILES))
+        mapping.update({name + "-Alt": image for name, image in list(mapping.items())})
         for palette, filename in mapping.items():
             data = json.loads((THEMES / f"{palette}.json").read_text())["dark"]
             color = data["surface_container"]
@@ -142,7 +145,7 @@ class FirefoxPaletteTests(unittest.TestCase):
             self.assertIsNotNone(match, palette)
             self.assertIn(f'url("pc-fotos/{filename}")', match.group(1))
         self.assertIn('url("about:home"), url("about:newtab")', css)
-        self.assertEqual(css.count("--pc-photo:"), 7)
+        self.assertEqual(css.count("--pc-photo:"), 14)
         self.assertNotIn("/nix/store", css)
 
     def test_photo_rendering_is_included_in_the_boot_configuration(self):

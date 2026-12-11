@@ -15,6 +15,6 @@ in
     path = "${directory}/${name}";
     theme_mode = "dark";
     palette_source = "custom";
-    custom_palette = "Nord-PC";
+    custom_palette = "Nord-PC-Alt";
   }) wallpapers;
 }

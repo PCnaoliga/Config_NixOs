@@ -43,4 +43,33 @@
   :root[style*="--newtab-background-color: rgb(72, 69, 72)"] {
     --pc-photo: url("pc-fotos/outrosjpg");
   }
+
+  /* Alternativas: mesmas fotos, sem mudar os sete seletores originais. */
+  :root[style*="--newtab-background-color: rgb(53, 63, 78)"] {
+    --pc-photo: url("pc-fotos/Nordjpg");
+  }
+
+  :root[style*="--newtab-background-color: rgb(27, 27, 31)"] {
+    --pc-photo: url("pc-fotos/Dark.jpeg");
+  }
+
+  :root[style*="--newtab-background-color: rgb(43, 60, 49)"] {
+    --pc-photo: url("pc-fotos/Florestjpg");
+  }
+
+  :root[style*="--newtab-background-color: rgb(52, 40, 67)"] {
+    --pc-photo: url("pc-fotos/lilasjpg");
+  }
+
+  :root[style*="--newtab-background-color: rgb(30, 59, 77)"] {
+    --pc-photo: url("pc-fotos/Oceam.jpg");
+  }
+
+  :root[style*="--newtab-background-color: rgb(48, 70, 71)"] {
+    --pc-photo: url("pc-fotos/PorDoSol.jpg");
+  }
+
+  :root[style*="--newtab-background-color: rgb(60, 57, 63)"] {
+    --pc-photo: url("pc-fotos/outrosjpg");
+  }
 }

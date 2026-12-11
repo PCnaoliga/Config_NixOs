@@ -21,6 +21,7 @@ PALETTES = (
     "Nord-PC", "DarkCrimson", "ForestHarmony", "MagicalNightSky",
     "BlueLagoon", "SunnyBeachDay", "MonochromeChic",
 )
+PALETTES += tuple(name + "-Alt" for name in PALETTES)
 
 
 def payload(name):

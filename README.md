@@ -13,6 +13,50 @@ O primeiro comando compila sem ativar. Para mudanças de kernel/driver, revisar 
 diff e preferir `boot` em vez de `switch`. Não usar a configuração antiga de
 `/etc/nixos/configuration.nix` como fonte deste sistema.
 
+### Fonte reproduzível do Umbriel
+
+O input do Umbriel aponta para o commit
+`d8be2f4bf738a76b106488661d51af7b0291bde3`, preservando o `narHash` já
+registrado no lockfile. Evitar substituir a URL por `archive/cachix.tar.gz`:
+esse endereço acompanha uma branch e seu conteúdo pode mudar, causando
+divergência de hash ao reconstruir ou baixar novamente.
+
+A correção não desabilita a verificação de integridade nem atualiza as outras
+dependências. Para atualizar o Umbriel futuramente, escolher uma nova revisão
+e atualizar somente esse input, revisando o diff do lockfile.
+
+### Fontes reproduzíveis de Nixpkgs, Home Manager e Noctalia
+
+As URLs desses inputs também apontam para commits imutáveis, recuperados em
+2026-12-09 e verificados contra os `narHash` já registrados:
+
+- Nixpkgs: `c555305170f8bdcc9d420912c04cdf3d6d61d08c`.
+- Home Manager: `b477e688fdb29844e805cc87dd2417875fbdb853`.
+- Noctalia: `6025fe656ae5252df03e668aa072f4f1b9a13b5c`.
+
+A correção troca apenas as URLs no Flake/lock, sem atualizar versões ou hashes.
+Não retornar às URLs de branches (`nixos-unstable`, `master` ou `main`): elas
+podem entregar conteúdo diferente do registrado ao expirar o cache.
+Para atualizar futuramente, escolher novas revisões, alterar as URLs e gerar
+o lock com Nix, revisando os hashes e validando o sistema antes de ativar.
+
+### TeX Live
+
+`modules/home/apps.nix` inclui uma combinação sem `scheme-full`, com pdfLaTeX,
+XeLaTeX, LuaLaTeX, `latexmk`, português, ABNT e BibTeX/Biber.
+O conjunto construído tem closure de aproximadamente 1,3 GiB, incluindo
+dependências compartilhadas. Depois de ativar a configuração:
+
+```bash
+latexmk -pdf documento.tex
+# Se o modelo exigir outro motor, usar uma destas alternativas:
+latexmk -xelatex documento.tex
+latexmk -lualatex documento.tex
+```
+
+Editar no Neovim e abrir o PDF no Zathura; nenhum novo editor é necessário.
+Pacotes adicionais devem entrar na combinação Nix, não via `sudo tlmgr`.
+
 ## Estrutura
 
 - `hosts/pcdopc/`: hardware, discos, rede, NVIDIA e usuário.
@@ -22,6 +66,22 @@ diff e preferir `boot` em vez de `switch`. Não usar a configuração antiga de
 - `hosts/pcdopc/acer.nix`: substituição do `acer_wmi` pelo `linuwu_sense` e serviço para limitar carga a 80%.
 - `pkgs/linuwu-sense/`: revisão fixada e compilada para o kernel 6.18.65; primeiro boot e interfaces sysfs validados.
 - `flake.lock`: versões fixadas dos inputs; não atualizar junto de mudanças não relacionadas.
+
+## Tablet como segundo monitor USB
+
+O modulo `modules/nixos/tablet-monitor.nix` disponibiliza `tablet-monitor`
+sob demanda para o Positivo T810, por RNDIS/DHCP e WayVNC, sem ADB ou Wi-Fi.
+Entrada remota bloqueada, cursor renderizado, firewall somente em `tablet0`
+e perfil USB sem rota padrao/DNS. Nao inicia servidor no login.
+
+Configuracao, preparacao do AVNC, autenticacao opcional fora do Nix Store,
+testes, ativacao assistida, rollback e limitacoes:
+[`pkgs/tablet-monitor/README.md`](pkgs/tablet-monitor/README.md).
+
+**Estado: MVP aplicado temporariamente com `nixos-rebuild test`; inicializacao
+e encerramento confirmados pelo usuario.** Correcao para reinicio imediato
+apos conexao TCP foi construida e aguarda teste no AVNC/aplicacao.
+Servico systemd, atalhos e automacao ficam para depois da validacao do ciclo.
 
 ## Impressora Epson L3150 (USB)
 

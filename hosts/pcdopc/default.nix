@@ -45,6 +45,9 @@
     };
   };
 
+  # Ferramenta sob demanda; nao inicia WayVNC no login.
+  programs.tablet-monitor.enable = true;
+
   # GPUs Hibridas: Intel UHD (PCI:0:2:0) + NVIDIA RTX 3050 (PCI:1:0:0)
   hardware.graphics = {
     enable = true;

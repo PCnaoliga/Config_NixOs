@@ -4,6 +4,7 @@
   imports = [
     inputs.umbriel.nixosModules.default
     ./gaming.nix
+    ./tablet-monitor.nix
   ];
 
   # Flakes, permissoes e Cachix do Noctalia/Umbriel
@@ -88,4 +89,10 @@
     noto-fonts-cjk-sans
     noto-fonts-color-emoji
   ];
+
+  services.ollama = {
+    enable = true;
+    package = pkgs.ollama-cuda;
+    environmentVariables.OLLAMA_CONTEXT_LENGTH = "32768";
+  };
 }

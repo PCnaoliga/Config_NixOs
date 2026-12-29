@@ -16,6 +16,7 @@ PALETTES = (
     "Nord-PC", "DarkCrimson", "ForestHarmony", "MagicalNightSky",
     "BlueLagoon", "SunnyBeachDay", "MonochromeChic",
 )
+PALETTES += tuple(name + "-Alt" for name in PALETTES)
 
 
 @unittest.skipUnless(shutil.which("noctalia") and shutil.which("umbriel"),
@@ -52,6 +53,9 @@ class WindowBorderThemeTests(unittest.TestCase):
                         result.returncode, 0, result.stdout + result.stderr
                     )
                     expected = json.loads(source.read_text())["dark"]["primary"]
+                    if name == "DarkCrimson-Alt":
+                        self.assertEqual(expected, "#A34862")  # Paleta intacta.
+                        expected = "#720926"  # Somente a borda usa o bordo original.
                     rendered = tomllib.loads(border.read_text())
                     self.assertEqual(
                         rendered,

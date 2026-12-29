@@ -22,6 +22,10 @@ PROFILES = {
     "custom DarkCrimson": "Snoopy_dark.jpeg",
     "builtin Nord": "Pinguin_nord.jpeg",
 }
+PROFILES.update({
+    key + "-Alt": image for key, image in list(PROFILES.items())
+    if key.startswith("custom ")
+})
 
 
 class FastfetchProfileTests(unittest.TestCase):

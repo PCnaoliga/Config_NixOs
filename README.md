@@ -67,6 +67,66 @@ Pacotes adicionais devem entrar na combinação Nix, não via `sudo tlmgr`.
 - `pkgs/linuwu-sense/`: revisão fixada e compilada para o kernel 6.18.65; primeiro boot e interfaces sysfs validados.
 - `flake.lock`: versões fixadas dos inputs; não atualizar junto de mudanças não relacionadas.
 
+## Ajustes cotidianos aprovados — 2026-12-28
+
+O usuario confirmou testes e aprovacao de Discord, Prism Launcher, Luciole,
+Tailscale e configuracao dos monitores. Esta integracao organiza o codigo
+existente, sem atualizar os inputs anteriores nem aplicar rebuild.
+
+- Discord: workaround restrito a 1.0.171 para carregar os modulos locais do Nix.
+  Uma atualizacao exige revisar a assercao e remover/adaptar o workaround.
+- Prism Launcher: instalado em `modules/home/apps.nix`; contas e instancias
+  continuam fora do repositorio.
+- Monitores: plugin Umbriel Monitor Control escreve em
+  `~/.config/umbriel/monitors.toml`, incluido opcionalmente pelo compositor.
+  O Home Manager inicializa o arquivo somente se ausente e preserva as
+  preferencias alteradas no painel. A base HDMI e 1920x1080/143.981 Hz por
+  conector; isso nao redefine um arquivo local ja existente.
+
+## Luciole
+
+Gerenciador de arquivos Wayland do Noctalia, instalado pelo modulo NixOS oficial.
+`flake.nix` fixa `luciole` em `d664822f8de220b2b9262e0adf960dabed0460b1`
+(1.3.0), revisao encontrada na branch `cachix` em 2026-12-28. O input usa seu
+proprio nixpkgs para manter compatibilidade com o cache binario oficial;
+os inputs existentes do host nao foram atualizados.
+
+`modules/nixos/default.nix` importa o modulo, habilita `programs.luciole`
+e `services.gvfs` (lixeira e pastas remotas). Comandos:
+
+```bash
+luciole
+luciole ~/Downloads
+luciole --version
+```
+
+Yazi, Nautilus e atalhos existentes continuam configurados. Nenhuma associacao
+MIME, portal/seletor de arquivos, paleta ou configuracao pessoal foi redefinida.
+Preferencias pela interface ficam em `~/.config/luciole/settings.toml`; a base
+opcional e `~/.config/luciole/config.toml`. Se GVfs nao for reconhecido apos
+rebuild/reabrir o app, encerrar e iniciar novamente a sessao.
+Uso confirmado pelo usuario em 2026-12-28.
+
+Documentacao: https://docs.noctalia.dev/luciole/installation/.
+
+## Tailscale
+
+`modules/nixos/default.nix` habilita `services.tailscale.enable`, incluindo a CLI
+e o servico `tailscaled` no boot. Login e ingresso na rede permanecem manuais.
+
+```bash
+sudo tailscale up
+tailscale status
+tailscale ip -4
+```
+
+Abrir o link de autenticacao exibido no proprio computador. Nao compartilhar
+esse link, chaves ou o estado de `/var/lib/tailscale`.
+Nao foram habilitados Tailscale SSH, exit node, anuncio/aceitacao de rotas
+de sub-rede, interface confiavel adicional ou abertura declarativa de porta UDP.
+Para desconectar sem desinstalar: `sudo tailscale down`.
+Uso confirmado pelo usuario em 2026-12-28.
+
 ## Tablet como segundo monitor USB
 
 O modulo `modules/nixos/tablet-monitor.nix` disponibiliza `tablet-monitor`

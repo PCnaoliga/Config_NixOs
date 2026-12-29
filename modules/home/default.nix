@@ -67,15 +67,41 @@
     enable = true;
     systemd.enable = true;
     settings.widget.workspaces.hide_when_empty = true;
+    # O plugin precisa escrever fora do Nix Store; so controla as telas.
+    settings.plugin_settings."muhammadessam/umbriel-monitor-control" = {
+      config_path = "${config.xdg.configHome}/umbriel/monitors.toml";
+      auto_reload = true;
+    };
   };
   # O modulo upstream ordena antes de graphical-session.target; com o target
   # do Umbriel isso criaria um ciclo de ordenacao.
   systemd.user.services.noctalia.Unit.Before = lib.mkForce [ ];
 
+  # Inicializar uma unica vez, sem sobrescrever escolhas feitas no painel.
+  # O plugin 0.3.2 salva por conector; o HDMI pode mudar entre -1 e -2.
+  home.activation.umbrielMonitorConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    monitorConfig=${lib.escapeShellArg "${config.xdg.configHome}/umbriel/monitors.toml"}
+    if [ ! -e "$monitorConfig" ] && [ ! -L "$monitorConfig" ]; then
+      run ${pkgs.coreutils}/bin/install -d -m 700 ${lib.escapeShellArg "${config.xdg.configHome}/umbriel"}
+      run ${pkgs.coreutils}/bin/install -m 600 ${pkgs.writeText "umbriel-monitors-default.toml" ''
+        # Editado pelo Umbriel Monitor Control do Noctalia, nao pelo Nix.
+        # As preferencias sao salvas separadamente para cada conector.
+        [output.HDMI-A-1]
+        mode = "1920x1080@143.981"
+
+        [output.HDMI-A-2]
+        mode = "1920x1080@143.981"
+      ''} "$monitorConfig"
+    fi
+  '';
+
   programs.umbriel = {
     enable = true;
     settings = {
       general.autostart = [ ];
+      include.optional.files = [
+        "${config.xdg.configHome}/umbriel/monitors.toml"
+      ];
       layout.gap = 6;
       input.keyboard = {
         layout = "us";

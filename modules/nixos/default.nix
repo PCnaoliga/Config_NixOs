@@ -3,6 +3,7 @@
 {
   imports = [
     inputs.umbriel.nixosModules.default
+    inputs.luciole.nixosModules.default
     ./gaming.nix
     ./tablet-monitor.nix
   ];
@@ -41,6 +42,9 @@
   services.upower.enable = true;
   services.switcherooControl.enable = true;
   services.udisks2.enable = true;
+  # Luciole: lixeira e pastas de rede via GIO/GVfs, sem trocar portais ou padroes.
+  programs.luciole.enable = true;
+  services.gvfs.enable = true;
 
   # Impressao local: Epson L3150 conectada por USB, sem compartilhar na rede.
   services.printing = {
@@ -68,6 +72,9 @@
   };
   services.flatpak.enable = true;
   virtualisation.docker.enable = true;
+
+  # Cliente Tailscale; login manual, sem anunciar rotas ou abrir portas extras.
+  services.tailscale.enable = true;
 
   # Pacotes essenciais de sistema
   environment.systemPackages = with pkgs; [

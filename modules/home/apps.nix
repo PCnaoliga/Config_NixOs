@@ -9,13 +9,29 @@
     vlc
     antigravity-cli
     epic-games-launcher
-    discord
+    # Discord 1.0.171 removeu o carregamento legado dos modulos.
+    # Usar os modulos fixados pelo Nix, sem modificar o perfil do usuario.
+    (assert lib.assertMsg (discord.version == "1.0.171")
+      "Revisar o workaround de localModulesRoot ao atualizar o Discord.";
+      discord.override {
+        unwrappedDiscord = discord.unwrappedDiscord.overrideAttrs (old: {
+          nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ jq ];
+          postInstall = (old.postInstall or "") + ''
+            buildInfo="$out/opt/Discord/resources/build_info.json"
+            jq --arg root "$out/opt/Discord/modules" \
+              '. + {disableUpdater: true, localModulesRoot: $root}' \
+              "$buildInfo" > "$buildInfo.tmp"
+            mv "$buildInfo.tmp" "$buildInfo"
+          '';
+        });
+      })
     deadlock-mod-manager-cef
     yazi
     firefox
     zathura
     parsec-bin
     hydralauncher
+    prismlauncher
 
     # LaTeX para PDFs, portugues/ABNT e bibliografia, sem scheme-full.
     (texlive.combine {

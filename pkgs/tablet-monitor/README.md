@@ -126,8 +126,11 @@ com a tecla Super durante os testes anteriores. Nao enviar toques/teclas do AVNC
 `disableResizing` impede mudancas de resolucao pelo cliente.
 
 A posicao usa o modo atual, transformacao, escala e origem logica do monitor
-principal, sem assumir sempre 1920,0. Se outra saida ocupar esse espaco, o
-comando falha sem reposicionar monitores existentes.
+principal, sem assumir sempre 1920,0. Se outra saida ocupar esse espaco, procura
+a primeira area livre mais a direita, mantendo a altura/origem vertical de
+referencia e sem reposicionar monitores existentes. Monitores que nao cruzam
+o retangulo do tablet e espacos livres suficientes sao respeitados.
+O calculo ocorre no start; nao ha rearranjo automatico durante hotplug.
 
 ## Rede e seguranca
 
@@ -319,7 +322,9 @@ depois de conectar e desconectar o AVNC.
   ou trocar a porta para contornar esse caso.
 - `unknown output: tablet` depois de `stop`: esperado, pois a ferramenta remove
   sua propria saida. No uso normal, basta `start` e `stop`, sem `output-destroy`.
-- Outra tela a direita: falha segura; reorganizar manualmente antes de iniciar.
+- Outra tela a direita: a versao inicial recusava iniciar para evitar sobreposicao.
+  A versao corrigida avanca ate uma area livre; nao mover/desligar o HDMI apenas
+  para iniciar o tablet. Ver validacao multimonitor abaixo.
 - Falha do WayVNC: consultar `$XDG_RUNTIME_DIR/tablet-monitor/last.log`.
 - Estado residual apos SIGKILL: `stop`/`start` recuperam somente processos com
   identidade comprovada e saida da mesma sessao. No instante entre criacao de
@@ -451,7 +456,54 @@ ate uma nova ativacao autorizada. Repeticao no AVNC e verificacao visual do
 ciclo corrigido ainda dependem do usuario. Nao executar automaticamente uma
 nova ativacao `test`/`switch` apenas para disponibilizar a correcao.
 
-### Pendentes com configuracao ativa e tablet fisico
+### Posicionamento com HDMI conectado — 2026-12-11
+
+O usuario encontrou a recusa `A direita de eDP-1 ja esta ocupada por HDMI-A-2`.
+A configuracao ativa mantinha eDP-1 em 1920x1080/165 Hz na origem 0,0 e
+HDMI-A-2 em 2560x1440/144 Hz na origem 1920,0. A protecao anterior impedia
+sobreposicao, mas nao procurava outro espaco para uma terceira tela.
+
+O posicionamento agora percorre os retangulos logicos da esquerda para a
+direita e pula somente os que colidem com a tela proposta. Mantem as saidas
+existentes intactas e calcula escala/rotacao de maneira consistente.
+Sem HDMI, conserva 1920,0; nesse layout com Odyssey G5, calcula **4480,0**.
+
+Validacao executada:
+
+- Novos cenarios reproduziram a recusa antes da correcao e passaram depois.
+- 53 testes Python passaram no build, incluindo ordem dos monitores, cadeias
+  de colisao, espacos livres, saidas acima/abaixo/desativadas, escala e rotacao.
+- 15 verificacoes declarativas, `nix flake check` e build completo passaram.
+- Calculo somente leitura sobre as saidas reais retornou 4480,0, sem modificar
+  o inventario. Evidencia em `/tmp/opencode/tablet-monitor-layout-review.json`.
+- Build: `/nix/store/kqzr0h9fvkzhyz4ackmbdb3cjwgad6nv-nixos-system-PcDoPC-27.05.20261201.dirty`.
+- Geracao ativa continuou `yzj0cl3q...`; nenhum test/switch ou comando de
+  criacao/remocao de tela foi executado pelo agente.
+
+Conectar o tablet, ativar ancoragem USB e testar sem alterar a geracao ativa:
+
+```bash
+cd /home/pcnaoliga/nixos-config
+./result/sw/bin/tablet-monitor start
+# Depois de testar pelo AVNC:
+./result/sw/bin/tablet-monitor stop
+```
+
+O comando global continua com a politica anterior ate uma ativacao autorizada.
+Nao foi realizado teste visual com AVNC nesta etapa: o tablet estava
+desconectado na inspecao. O HDMI e a tela interna permaneceram nas posicoes,
+resolucoes e frequencias originais.
+
+### Confirmacao de uso — 2026-12-28
+
+O usuario confirmou que a feature do tablet, incluindo os ajustes pendentes
+desta branch, foi testada e aprovada. Os registros anteriores de build e de
+teste ainda pendente descrevem cada etapa historica, nao o estado atual.
+Esta organizacao do Git nao executou start/stop, rebuild ou alteracoes de
+monitores/rede no sistema em uso. Automacao, servico e atalhos adicionais
+continuam fora do escopo aprovado.
+
+### Checklist historico de validacao com tablet fisico
 
 - Aplicacao de .link apos reconexao em outra porta USB.
 - Selecao do perfil DHCP, internet Wi-Fi e ausencia de DNS/rotas USB.

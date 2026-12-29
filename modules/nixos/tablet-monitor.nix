@@ -69,7 +69,7 @@ in
     position = lib.mkOption {
       type = lib.types.enum [ "right" ];
       default = "right";
-      description = "MVP: posicionar a direita do monitor principal.";
+      description = "Primeira area livre a direita do monitor principal, sem mover outras saidas.";
     };
     primaryOutput = lib.mkOption {
       type = lib.types.strMatching "[a-zA-Z0-9_.-]+";

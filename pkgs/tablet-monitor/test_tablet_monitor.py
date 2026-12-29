@@ -175,9 +175,77 @@ class GeometryTests(unittest.TestCase):
         self.assertEqual(tm.right_position([primary], "eDP-1", "tablet", "1280x800"), (620, 20))
 
     def test_overlap_preserves_existing_monitor(self):
-        other = {**PRIMARY, "name": "HDMI-A-1", "position": {"x": 1920, "y": 0}}
-        with self.assertRaisesRegex(tm.MonitorError, "ocupada"):
-            tm.right_position([PRIMARY, other], "eDP-1", "tablet", "1280x800")
+        other = {
+            **PRIMARY, "name": "HDMI-A-2", "position": {"x": 1920, "y": 0},
+            "modes": [{"width": 2560, "height": 1440, "current": True}],
+        }
+        outputs = [PRIMARY, other]
+        original = json.loads(json.dumps(outputs))
+        self.assertEqual(tm.right_position(outputs, "eDP-1", "tablet", "1280x800"), (4480, 0))
+        self.assertEqual(outputs, original)
+
+    def test_multiple_monitors_independent_of_output_order(self):
+        hdmi = {**PRIMARY, "name": "HDMI-A-2", "position": {"x": 1920, "y": 0}}
+        displayport = {**PRIMARY, "name": "DP-1", "position": {"x": 3840, "y": 0}}
+        for outputs in ([displayport, PRIMARY, hdmi], [hdmi, displayport, PRIMARY]):
+            with self.subTest(order=[o["name"] for o in outputs]):
+                self.assertEqual(
+                    tm.right_position(outputs, "eDP-1", "tablet", "1280x800"), (5760, 0),
+                )
+
+    def test_available_gap_is_not_skipped(self):
+        other = {**PRIMARY, "name": "HDMI-A-2", "position": {"x": 4000, "y": 0}}
+        self.assertEqual(
+            tm.right_position([PRIMARY, other], "eDP-1", "tablet", "1280x800"), (1920, 0),
+        )
+
+    def test_monitors_above_below_and_left_do_not_block(self):
+        others = [
+            {**PRIMARY, "name": "left", "position": {"x": -1920, "y": 0}},
+            {**PRIMARY, "name": "above", "position": {"x": 1920, "y": -1080}},
+            {**PRIMARY, "name": "below", "position": {"x": 1920, "y": 800}},
+        ]
+        self.assertEqual(
+            tm.right_position([PRIMARY, *others], "eDP-1", "tablet", "1280x800"), (1920, 0),
+        )
+
+    def test_tablet_height_is_considered(self):
+        below = {**PRIMARY, "name": "HDMI-A-2", "position": {"x": 1920, "y": 1080}}
+        self.assertEqual(
+            tm.right_position([PRIMARY, below], "eDP-1", "tablet", "1280x1600"), (3840, 0),
+        )
+
+    def test_disabled_and_virtual_outputs_are_ignored(self):
+        disabled = {
+            **PRIMARY, "name": "HDMI-A-2", "position": {"x": 1920, "y": 0}, "enabled": False,
+        }
+        virtual = {**PRIMARY, "name": "tablet", "position": {"x": 1920, "y": 0}}
+        self.assertEqual(
+            tm.right_position([PRIMARY, disabled, virtual], "eDP-1", "tablet", "1280x800"),
+            (1920, 0),
+        )
+
+    def test_other_monitor_scale_rotation_and_fractional_rounding(self):
+        for transform, scale, expected_x in [
+            ("normal", 1.5, 3627), ("90", 1, 3360), ("flipped-270", 1.5, 2880),
+        ]:
+            with self.subTest(transform=transform, scale=scale):
+                other = {
+                    **PRIMARY, "name": "HDMI-A-2", "position": {"x": 1920, "y": 0},
+                    "scale": scale, "transform": transform,
+                    "modes": [{"width": 2560, "height": 1440, "current": True}],
+                }
+                self.assertEqual(
+                    tm.right_position([PRIMARY, other], "eDP-1", "tablet", "1280x800"),
+                    (expected_x, 0),
+                )
+
+    def test_negative_primary_origin(self):
+        primary = {**PRIMARY, "position": {"x": -1920, "y": -100}}
+        other = {**PRIMARY, "name": "HDMI-A-2", "position": {"x": 0, "y": -100}}
+        self.assertEqual(
+            tm.right_position([primary, other], "eDP-1", "tablet", "1280x800"), (1920, -100),
+        )
 
     def test_missing_main_output(self):
         with self.assertRaises(tm.MonitorError):

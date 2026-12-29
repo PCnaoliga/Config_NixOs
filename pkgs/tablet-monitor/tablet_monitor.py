@@ -116,6 +116,7 @@ def right_position(outputs, primary_name, virtual_name, resolution):
     x = primary["position"]["x"] + math.floor(width / scale + 0.5)
     y = primary["position"]["y"]
     virtual_width, virtual_height = map(int, resolution.split("x"))
+    occupied = []
     for other in outputs:
         if not other.get("enabled") or other["name"] in (primary_name, virtual_name):
             continue
@@ -126,12 +127,15 @@ def right_position(outputs, primary_name, virtual_name, resolution):
         if other.get("transform") in ("90", "270", "flipped-90", "flipped-270"):
             ow, oh = oh, ow
         ox, oy = other["position"]["x"], other["position"]["y"]
-        ow, oh = ow / other.get("scale", 1), oh / other.get("scale", 1)
+        other_scale = other.get("scale", 1)
+        ow = math.floor(ow / other_scale + 0.5)
+        oh = math.floor(oh / other_scale + 0.5)
+        occupied.append((ox, oy, ow, oh))
+    # Varrer da esquerda para a direita torna o resultado independente da ordem
+    # do protocolo. Pular apenas retangulos colidentes, sem mover outras saidas.
+    for ox, oy, ow, oh in sorted(occupied):
         if x < ox + ow and x + virtual_width > ox and y < oy + oh and y + virtual_height > oy:
-            raise MonitorError(
-                f"A direita de {primary_name} ja esta ocupada por {other['name']}; "
-                "nenhum monitor existente sera reposicionado."
-            )
+            x = ox + ow
     return x, y
 
 

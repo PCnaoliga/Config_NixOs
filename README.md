@@ -78,10 +78,10 @@ Configuracao, preparacao do AVNC, autenticacao opcional fora do Nix Store,
 testes, ativacao assistida, rollback e limitacoes:
 [`pkgs/tablet-monitor/README.md`](pkgs/tablet-monitor/README.md).
 
-**Estado: MVP aplicado temporariamente com `nixos-rebuild test`; inicializacao
-e encerramento confirmados pelo usuario.** Correcao para reinicio imediato
-apos conexao TCP foi construida e aguarda teste no AVNC/aplicacao.
-Servico systemd, atalhos e automacao ficam para depois da validacao do ciclo.
+**Estado: feature testada e aprovada pelo usuario em 2026-12-28.**
+Inclui reabertura apos TIME_WAIT e posicionamento na primeira area livre
+a direita, preservando os demais monitores. Servico systemd, atalhos e
+automacao continuam como fases futuras.
 
 ## Impressora Epson L3150 (USB)
 

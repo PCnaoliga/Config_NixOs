@@ -19,6 +19,9 @@
       url = "https://github.com/noctalia-dev/noctalia-shell/archive/6025fe656ae5252df03e668aa072f4f1b9a13b5c.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Revisao da branch cachix; manter nixpkgs proprio para aproveitar o cache oficial.
+    luciole.url = "github:noctalia-dev/luciole/d664822f8de220b2b9262e0adf960dabed0460b1";
   };
 
   outputs = { self, nixpkgs, home-manager, umbriel, noctalia, ... }@inputs:
